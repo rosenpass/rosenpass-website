@@ -1915,44 +1915,33 @@ background-color: #000000;
 
 /* Contributors Page*/
 
-@media(max-width: 768px){
-  .container.mobile-display {
-    display: block;
-  }
-  .container.large-display {
-    display: none;
-  }
+.funding-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2rem;
+	list-style: none;
+	padding-left: 0;
 }
-
-@media(min-width: 768px){
-  .container.mobile-display {
-    display: none;
-  }
-  .container.large-display {
-    display: block;
-  }
+.funding-list .funding {
+	flex: 1 1 20rem;
+	max-width: 32rem;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
 }
+.funding-list .funding p { width: 90%; margin: 0.2rem auto 0; }
 
-.col.funding {
-  align-content: center;
+.funding-list .funder-logos {
+	flex: 1 0 auto;          /* grows to fill the taller item's logo area */
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	align-content: center;   /* centers wrapped logo rows as a group */
+	justify-content: center;
 }
-
-.col.funding.baseline {
-  align-content: baseline;
-}
-
-.col.funding p {
-  width: 90%;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 0.2rem;
-}
-
-@media(max-width:768px){
-  .col.funding {
-    min-width: 100%;
-    margin-bottom: 4rem;
-  }
+.funding-list .funder-logos a {
+	flex: 0 0 auto;          /* never shrink a logo; wrap instead */
 }
 
 .contact-buttons div .btn {
