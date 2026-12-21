@@ -5,12 +5,21 @@ website for project [Rosenpass](https://rosenpass.eu/) (quantum-secure VPN key e
 As prerequisites, you have to:
 1. [install Nix](https://nixos.org/download/)
 2. use extra Nix features by running: `export NIX_CONFIG="experimental-features = nix-command flakes"` ([documentation](https://nixos.wiki/wiki/flakes#Enable_flakes_temporarily))
-3. clone the [repository](https://github.com/rosenpass/rosenpass-website.git)
+3. prepare for using your GitHub credentials, the build script needs to access private repositories using HTTPS
+    - to avoid being asked multiple times for your credentials, you might use [Git Credential Manager (GCM)](https://github.com/git-ecosystem/git-credential-manager)
+    - to avoid storing your main GitHub password in the credential store, create a Personal Access Token for the `rosenpass-LaTeX` repository
+        - [Link to the GitHub settings page](https://github.com/settings/personal-access-tokens/new)
+        - as “Resource owner” choose rosenpass
+        - as “Expiration” choose the allowed maximum of 366 days
+        - choose “Only select repositories” and choose `rosenpass-LaTeX`
+        - under “Permissions” do “Add permissions”, choose “Contents” and leave it at the default of “Read-only”
+        - generate the token, and copy the generated token into your password safe. Use it as password the next time you build the website locally, together with your GitHub user name
+4. clone the [repository](https://github.com/rosenpass/rosenpass-website.git)
 
 Now, you can:
 - **build** the website by running `nix build`
 - **run** the website locally by running `nix run .#server`
-- **install** a development environment by running `nix develop`
+- **enter into** a development environment in your terminal by running `nix develop`, inside you can manually use `hugo server` as you know it
 
 You do *not* need to worry about this repo's git submodules – they are already handled by Nix.
 
@@ -50,4 +59,4 @@ The website is built and deployed via GitHub Actions workflows. Therefore, any p
 ### beta.rosenpass.eu
 This beta subdomain is protected by a HTTP authentication request. This is purely to prevent search engine scrapers from noticing a (near) duplicate website and tanking our ranking as a result.
 Username: website
-Password: pleaseletmein
+Password: see the pinned message in our internal “Rosenpass Website” Matrix chat room
